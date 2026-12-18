@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-This repo just went through a full rewrite: Python (`src/ollama_cli/`, PyInstaller/shiv packaging, Homebrew formula) → Go (`go/`). The Python tree, `pyproject.toml`, `ollama-cli.spec`, `pyoxidizer.bzl`, and `homebrew/` are deleted in the working tree but not yet purged from git history/justfile references. **The Go implementation under `go/` is the only active codebase.** Don't resurrect or "fix" the Python files — they're being removed intentionally.
+The CLI is written entirely in Go (`go/`). There is no Python code in the CLI.
 
 ## What this tool is
 
@@ -14,7 +14,7 @@ This repo just went through a full rewrite: Python (`src/ollama_cli/`, PyInstall
 
 ```bash
 just build          # go build -> dist/go/ollama-cli
-just install          # build + copy to /Users/Shared/CLOUD/DeveloperTools/bin
+just install        # build + copy to /Users/Shared/CLOUD/DeveloperTools/bin
 cd go && go build -o ../dist/go/ollama-cli .   # direct build
 cd go && go run . <subcommand>                  # run from source
 cd go && go vet ./...
@@ -24,7 +24,7 @@ There is no Go test suite currently (`go test ./...` finds nothing).
 
 ## Architecture
 
-Entry point `go/main.go` does one job before handing off to Cobra: it rewrites legacy flag-style invocations (`--up`, `--status`, `--launch`, etc.) into positional subcommands for backward compat with the old Python CLI's argument style, then calls `cmd.Execute()`.
+Entry point `go/main.go` does one job before handing off to Cobra: it rewrites legacy flag-style invocations (`--up`, `--status`, `--launch`, etc.) into positional subcommands for backward compat, then calls `cmd.Execute()`.
 
 `go/cmd/root.go` wires all subcommands onto `rootCmd`. Any command not registered with Cobra is **not** an error — `handleUnknownCommand`/`Execute()` proxies it straight through to `docker compose exec <service> ollama <args...>`. This is how raw `ollama` subcommands (`ollama-cli show ...`, `ollama-cli cp ...`) work without being reimplemented in Go.
 

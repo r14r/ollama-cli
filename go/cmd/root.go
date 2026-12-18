@@ -43,12 +43,12 @@ func init() {
 	rootCmd.AddCommand(setupCmd)
 	rootCmd.AddCommand(updateModelsCmd)
 	rootCmd.AddCommand(launchCmd)
+	rootCmd.AddCommand(runCmd)
 	rootCmd.AddCommand(listCmd)
 	rootCmd.AddCommand(lsCmd)
 	rootCmd.AddCommand(listRemoteCmd)
 	rootCmd.AddCommand(blobsCmd)
 	rootCmd.AddCommand(modelsCmd)
-	rootCmd.AddCommand(helpCmd)
 }
 
 func handleUnknownCommand(cmd *cobra.Command, args []string) error {
